@@ -242,10 +242,10 @@ These findings motivate further investigation into recovery characteristics and 
 ## Recovery Analysis
 
 
-<!-- ![Recovery Days ECDF](reports/figures/github_final/recover_days_ecdf.png) -->
+<!-- ![Recovery Days ECDF](reports/figures/github_final/recovery_days_ecdf.png) -->
 
 <p align="center">
-  <img src="reports/figures/github_final/recover_days_ecdf.png" alt="Recovery Days ECDF" width="75%">
+  <img src="reports/figures/github_final/recovery_days_ecdf.png" alt="Recovery Days ECDF" width="75%">
 </p>
 <p align="center"><em>Figure 5. Empirical distribution of recovery days.</em></p>
 
