@@ -1,0 +1,86 @@
+# =====================
+# Python
+# =====================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# =====================
+# Jupyter
+# =====================
+.ipynb_checkpoints/
+
+# =====================
+# Virtual environments
+# =====================
+.venv/
+venv/
+env/
+
+# =====================
+# VS Code
+# =====================
+.vscode/
+
+# PyCharm
+.idea/
+
+# =====================
+# OS files
+# =====================
+.DS_Store
+Thumbs.db
+
+# =====================
+# Logs
+# =====================
+*.log
+
+# =====================
+# Temporary files
+# =====================
+*.tmp
+
+# =====================
+# Python cache
+# =====================
+.pytest_cache/
+.mypy_cache/
+
+# =====================
+# Environment variables
+# =====================
+.env
+
+# =====================
+# Large data files
+# =====================
+data/raw/cache/
+
+# Intermediate binary files
+*.parquet
+*.feather
+*.pkl
+
+# =====================
+# HTML exports (optional)
+# =====================
+*.html
+
+
+# Development notebooks
+notebooks/dev/
+notebooks/release/
+
+# Intermediate figures
+reports/figures/01_event_detection/
+reports/figures/02_event_study/
+reports/figures/03_recovery/
+reports/figures/04_strategy/
+reports/figures/05_decision/
+reports/figures/06_empirical_regime_mapping/
+reports/figures/stage3/
+reports/figures/stage4/
+reports/figures/github/
+reports/figures/decision_data_driven/
+reports/tables/

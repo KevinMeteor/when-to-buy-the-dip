@@ -1,0 +1,6 @@
+| empirical_regime   | Best by Avg Return    | avg_return_value   | Best by Median Return   | median_return_value   | Best by Win Rate   | win_rate_value   | Best by Avg Utility   | avg_utility_value   |
+|:-------------------|:----------------------|:-------------------|:------------------------|:----------------------|:-------------------|:-----------------|:----------------------|:--------------------|
+| Q1_low_score       | all_in                | 21.39%             | dca_3x_63d              | 21.01%                | all_in             | 87.50%           | dca_3x_63d            | 13.44%              |
+| Q2_mid_low_score   | wait_price_above_ma20 | 19.99%             | all_in                  | 4.57%                 | all_in             | 75.00%           | wait_price_above_ma20 | 12.48%              |
+| Q3_mid_high_score  | all_in                | 29.56%             | all_in                  | 23.61%                | all_in             | 100.00%          | all_in                | 23.45%              |
+| Q4_high_score      | all_in                | 29.93%             | all_in                  | 25.22%                | all_in             | 87.50%           | all_in                | 24.00%              |
