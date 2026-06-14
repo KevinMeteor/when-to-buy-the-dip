@@ -1,4 +1,4 @@
-uil# When to Buy the Dip?
+# When to Buy the Dip?
 
 A data-driven framework for identifying drawdown events and evaluating when buying the dip is statistically favorable.
 
