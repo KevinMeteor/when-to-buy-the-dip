@@ -5,6 +5,11 @@ __pycache__/
 *.py[cod]
 *$py.class
 
+# Temporary scripts
+src/order.py
+src/research_frame_image_plot.py
+doc/
+
 # =====================
 # Jupyter
 # =====================

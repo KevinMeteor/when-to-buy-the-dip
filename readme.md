@@ -15,20 +15,39 @@ The goal is not to predict market bottoms, but to determine when buying the dip 
 
 ## Table of Contents
 
-* [Project Overview](#project-overview)
-* [Research Question](#research-question)
-* [Research Framework](#research-framework)
-* [Event Detection](#event-detection)
-* [Forward Return Analysis](#forward-return-analysis)
-* [Recovery Analysis](#recovery-analysis)
-* [Empirical Regime and Scoring System](#empirical-regime-and-scoring-system)
-* [Recommendation System](#recommendation-system)
-* [Strategy Evaluation](#strategy-evaluation)
-* [Key Findings](#key-findings)
-* [Repository Structure](#repository-structure)
-* [Installation](#installation)
-* [Usage](#usage)
-* [Future Improvements](#future-improvements)
+- [Table of Contents](#table-of-contents)
+- [Project Overview](#project-overview)
+- [Research Question](#research-question)
+- [Research Framework](#research-framework)
+- [Event Detection](#event-detection)
+  - [Drawdown Definition](#drawdown-definition)
+  - [Event Detection Rule](#event-detection-rule)
+- [Forward Return Analysis](#forward-return-analysis)
+  - [Interim Findings](#interim-findings)
+- [Recovery Analysis](#recovery-analysis)
+  - [Recovery Characteristics](#recovery-characteristics)
+  - [Motivation for Regime Analysis](#motivation-for-regime-analysis)
+  - [Interim Findings](#interim-findings-1)
+- [Empirical Regime and Scoring System](#empirical-regime-and-scoring-system)
+  - [Score Interpretation](#score-interpretation)
+  - [Interim Findings](#interim-findings-2)
+- [Recommendation System](#recommendation-system)
+  - [Recommendation Logic](#recommendation-logic)
+  - [Interim Findings](#interim-findings-3)
+- [Strategy Evaluation](#strategy-evaluation)
+  - [Key Insights](#key-insights)
+- [Key Findings](#key-findings)
+  - [1. Deeper drawdowns tend to provide more attractive future returns.](#1-deeper-drawdowns-tend-to-provide-more-attractive-future-returns)
+  - [2. Recovery times vary substantially across drawdown events.](#2-recovery-times-vary-substantially-across-drawdown-events)
+  - [3. Not all drawdowns are equally attractive.](#3-not-all-drawdowns-are-equally-attractive)
+  - [4. Empirical regimes provide additional information beyond drawdown severity.](#4-empirical-regimes-provide-additional-information-beyond-drawdown-severity)
+  - [5. Score-based recommendations offer a flexible decision framework.](#5-score-based-recommendations-offer-a-flexible-decision-framework)
+  - [6. Strategy performance depends on the market environment.](#6-strategy-performance-depends-on-the-market-environment)
+  - [7. Buying the dip should be viewed as a probabilistic decision rather than an attempt to predict market bottoms.](#7-buying-the-dip-should-be-viewed-as-a-probabilistic-decision-rather-than-an-attempt-to-predict-market-bottoms)
+- [Repository Structure](#repository-structure)
+- [Installation](#installation)
+- [Usage](#usage)
+- [Future Improvements](#future-improvements)
 
 
 
@@ -67,24 +86,7 @@ The objective is to build a data-driven framework that helps determine when buyi
 ## Research Framework
 
 The framework is constructed in a sequential manner, where each stage builds upon the previous one:
-<!-- 
-```text
-Rolling High
-      ↓
-Event Detection
-      ↓
-Forward Return Analysis
-      ↓
-Recovery Analysis
-      ↓
-Empirical Regimes
-      ↓
-Scoring System
-      ↓
-Recommendation System
-      ↓
-Strategy Evaluation
-``` -->
+
 
 ```mermaid
 flowchart TD
@@ -105,6 +107,18 @@ flowchart TD
     F --> G
     G --> H
 ```
+
+<p align="center">
+  <img
+    src="reports/figures/github_final/research_framework.png"
+    width="60%"
+  >
+</p>
+
+<p align="center">
+<i>Figure 1. Research framework.</i>
+</p>
+
 
 Starting from rolling-high drawdown events, the project examines subsequent returns and recovery behavior, identifies empirical market regimes, and ultimately generates score-based recommendations.
 
@@ -131,7 +145,7 @@ The effectiveness of different investment strategies is then evaluated under var
 <p align="center">
   <img src="reports/figures/github_final/rolling_high_event_example.png" alt="Rolling High Event Example" width="80%">
 </p>
-<p align="center"><em>Figure 1. Rolling-high drawdown event example.</em></p>
+<p align="center"><em>Figure 2. Rolling-high drawdown event example.</em></p>
 
 
 A drawdown event is defined relative to a rolling historical high.
@@ -183,7 +197,7 @@ Once an event is identified, subsequent market behavior is analyzed through:
 <p align="center">
   <img src="reports/figures/github_final/heatmap_mean_forward_return.png" alt="Mean Forward Return Heatmap" width="75%">
 </p>
-<p align="center"><em>Figure 2. Mean forward return after drawdown events.</em></p>
+<p align="center"><em>Figure 3. Mean forward return after drawdown events.</em></p>
 
 
 To investigate whether deeper drawdowns lead to better investment opportunities, forward returns are measured following each drawdown event.
@@ -198,7 +212,7 @@ In general, larger drawdowns tend to be associated with higher subsequent return
 <p align="center">
   <img src="reports/figures/github_final/heatmap_win_rate.png" alt="Win Rate Heatmap" width="75%">
 </p>
-<p align="center"><em>Figure 3. Win rate after drawdown events.</em></p>
+<p align="center"><em>Figure 4. Win rate after drawdown events.</em></p>
 
 
 
@@ -215,7 +229,7 @@ The win-rate heatmap shows how frequently different drawdown levels are followed
 <p align="center">
   <img src="reports/figures/github_final/event_vs_baseline_mean_return.png" alt="Average Event Path" width="80%">
 </p>
-<p align="center"><em>Figure 4. Average event path versus baseline market behavior.</em></p>
+<p align="center"><em>Figure 5. Average event path versus baseline market behavior.</em></p>
 
 
 
@@ -247,7 +261,7 @@ These findings motivate further investigation into recovery characteristics and 
 <p align="center">
   <img src="reports/figures/github_final/recovery_days_ecdf.png" alt="Recovery Days ECDF" width="75%">
 </p>
-<p align="center"><em>Figure 5. Empirical distribution of recovery days.</em></p>
+<p align="center"><em>Figure 6. Empirical distribution of recovery days.</em></p>
 
 
 Buying the dip involves not only return potential but also the time required for the market to recover.
@@ -300,7 +314,7 @@ These findings motivate the introduction of empirical market regimes and score-b
 <p align="center">
   <img src="reports/figures/github_final/rolling_high_score_distribution_by_empirical_regime.png" alt="Score Distribution by Empirical Regime" width="75%">
 </p>
-<p align="center"><em>Figure 6. Score distribution by empirical regime.</em></p>
+<p align="center"><em>Figure 7. Score distribution by empirical regime.</em></p>
 
 
 
@@ -309,7 +323,7 @@ These findings motivate the introduction of empirical market regimes and score-b
 <p align="center">
   <img src="reports/figures/github_final/rolling_high_score_boxplot_by_empirical_regime.png" alt="Score Boxplot by Empirical Regime" width="70%">
 </p>
-<p align="center"><em>Figure 7. Score boxplot by empirical regime.</em></p>
+<p align="center"><em>Figure 8. Score boxplot by empirical regime.</em></p>
 
 
 
@@ -354,7 +368,7 @@ These results provide the foundation for a score-based recommendation system.
 <p align="center">
   <img src="reports/figures/github_final/score_based_recommendation_distribution_across_drawdown_states.png" alt="Recommendation Distribution Across Drawdown States" width="80%">
 </p>
-<p align="center"><em>Figure 8. Recommendation distribution across drawdown states.</em></p>
+<p align="center"><em>Figure 9. Recommendation distribution across drawdown states.</em></p>
 
 
 The empirical score is translated into actionable recommendations to support investment decisions.
@@ -426,7 +440,7 @@ The score-based recommendation system provides a flexible framework that adapts 
 <p align="center">
   <img src="reports/figures/github_final/strategy_distribution_boxplot.png" alt="Strategy Return Distribution" width="70%">
 </p>
-<p align="center"><em>Figure 9. Strategy return distribution.</em></p>
+<p align="center"><em>Figure 10. Strategy return distribution.</em></p>
 
 
 The ultimate objective of the framework is not merely to classify market conditions, but to improve investment outcomes.
@@ -442,7 +456,7 @@ The distribution of total returns highlights the variability and risk characteri
 <p align="center">
   <img src="reports/figures/github_final/strategy_performance.png" alt="Strategy Performance Comparison" width="80%">
 </p>
-<p align="center"><em>Figure 10. Strategy performance comparison.</em></p>
+<p align="center"><em>Figure 11. Strategy performance comparison.</em></p>
 
 
 
