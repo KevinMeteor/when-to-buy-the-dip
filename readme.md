@@ -15,39 +15,40 @@ The goal is not to predict market bottoms, but to determine when buying the dip 
 
 ## Table of Contents
 
-- [Table of Contents](#table-of-contents)
-- [Project Overview](#project-overview)
-- [Research Question](#research-question)
-- [Research Framework](#research-framework)
-- [Event Detection](#event-detection)
-  - [Drawdown Definition](#drawdown-definition)
-  - [Event Detection Rule](#event-detection-rule)
-- [Forward Return Analysis](#forward-return-analysis)
-  - [Interim Findings](#interim-findings)
-- [Recovery Analysis](#recovery-analysis)
-  - [Recovery Characteristics](#recovery-characteristics)
-  - [Motivation for Regime Analysis](#motivation-for-regime-analysis)
-  - [Interim Findings](#interim-findings-1)
-- [Empirical Regime and Scoring System](#empirical-regime-and-scoring-system)
-  - [Score Interpretation](#score-interpretation)
-  - [Interim Findings](#interim-findings-2)
-- [Recommendation System](#recommendation-system)
-  - [Recommendation Logic](#recommendation-logic)
-  - [Interim Findings](#interim-findings-3)
-- [Strategy Evaluation](#strategy-evaluation)
-  - [Key Insights](#key-insights)
-- [Key Findings](#key-findings)
-  - [1. Deeper drawdowns tend to provide more attractive future returns.](#1-deeper-drawdowns-tend-to-provide-more-attractive-future-returns)
-  - [2. Recovery times vary substantially across drawdown events.](#2-recovery-times-vary-substantially-across-drawdown-events)
-  - [3. Not all drawdowns are equally attractive.](#3-not-all-drawdowns-are-equally-attractive)
-  - [4. Empirical regimes provide additional information beyond drawdown severity.](#4-empirical-regimes-provide-additional-information-beyond-drawdown-severity)
-  - [5. Score-based recommendations offer a flexible decision framework.](#5-score-based-recommendations-offer-a-flexible-decision-framework)
-  - [6. Strategy performance depends on the market environment.](#6-strategy-performance-depends-on-the-market-environment)
-  - [7. Buying the dip should be viewed as a probabilistic decision rather than an attempt to predict market bottoms.](#7-buying-the-dip-should-be-viewed-as-a-probabilistic-decision-rather-than-an-attempt-to-predict-market-bottoms)
-- [Repository Structure](#repository-structure)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Future Improvements](#future-improvements)
+- [When to Buy the Dip?](#when-to-buy-the-dip)
+  - [Table of Contents](#table-of-contents)
+  - [Project Overview](#project-overview)
+  - [Research Question](#research-question)
+  - [Research Framework](#research-framework)
+  - [Event Detection](#event-detection)
+    - [Drawdown Definition](#drawdown-definition)
+    - [Event Detection Rule](#event-detection-rule)
+  - [Forward Return Analysis](#forward-return-analysis)
+    - [Interim Findings](#interim-findings)
+  - [Recovery Analysis](#recovery-analysis)
+    - [Recovery Characteristics](#recovery-characteristics)
+    - [Motivation for Regime Analysis](#motivation-for-regime-analysis)
+    - [Interim Findings](#interim-findings-1)
+  - [Empirical Regime and Scoring System](#empirical-regime-and-scoring-system)
+    - [Score Interpretation](#score-interpretation)
+    - [Interim Findings](#interim-findings-2)
+  - [Recommendation System](#recommendation-system)
+    - [Recommendation Logic](#recommendation-logic)
+    - [Interim Findings](#interim-findings-3)
+  - [Strategy Evaluation](#strategy-evaluation)
+    - [Key Insights](#key-insights)
+  - [Key Findings](#key-findings)
+    - [1. Deeper drawdowns tend to provide more attractive future returns.](#1-deeper-drawdowns-tend-to-provide-more-attractive-future-returns)
+    - [2. Recovery times vary substantially across drawdown events.](#2-recovery-times-vary-substantially-across-drawdown-events)
+    - [3. Not all drawdowns are equally attractive.](#3-not-all-drawdowns-are-equally-attractive)
+    - [4. Empirical regimes provide additional information beyond drawdown severity.](#4-empirical-regimes-provide-additional-information-beyond-drawdown-severity)
+    - [5. Score-based recommendations offer a flexible decision framework.](#5-score-based-recommendations-offer-a-flexible-decision-framework)
+    - [6. Strategy performance depends on the market environment.](#6-strategy-performance-depends-on-the-market-environment)
+    - [7. Buying the dip should be viewed as a probabilistic decision rather than an attempt to predict market bottoms.](#7-buying-the-dip-should-be-viewed-as-a-probabilistic-decision-rather-than-an-attempt-to-predict-market-bottoms)
+  - [Repository Structure](#repository-structure)
+  - [Installation](#installation)
+  - [Usage](#usage)
+  - [Future Improvements](#future-improvements)
 
 
 
@@ -88,25 +89,7 @@ The objective is to build a data-driven framework that helps determine when buyi
 The framework is constructed in a sequential manner, where each stage builds upon the previous one:
 
 
-```mermaid
-flowchart TD
-    A[Rolling High]
-    B[Event Detection]
-    C[Forward Return Analysis]
-    D[Recovery Analysis]
-    E[Empirical Regimes]
-    F[Scoring System]
-    G[Recommendation System]
-    H[Strategy Evaluation]
 
-    A --> B
-    B --> C
-    C --> D
-    D --> E
-    E --> F
-    F --> G
-    G --> H
-```
 
 <p align="center">
   <img

@@ -7,7 +7,7 @@ __pycache__/
 
 # Temporary scripts
 src/order.py
-src/research_frame_image_plot.py
+src/research_framework_image_plot.py
 doc/
 
 # =====================
