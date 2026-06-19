@@ -89,3 +89,8 @@ reports/figures/stage4/
 reports/figures/github/
 reports/figures/decision_data_driven/
 reports/tables/
+
+
+# Intermediate HTML reports
+reports/html/
+reports/pdf/
